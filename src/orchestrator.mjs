@@ -76,7 +76,7 @@ export async function runPass({
   const enabled = config.codex.lenses.filter((l) => l.on);
   const previous = prevRecord?.findings ?? [];
 
-  // keep the hook's marker in step so Claude-lane events carry the right pass
+  // keep the marker in step so Claude-lane events carry the right pass
   try {
     writeMarker(root, runId, pass);
   } catch {

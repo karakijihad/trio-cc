@@ -1,7 +1,7 @@
 // lcsTable allocates an (a+1)x(b+1) matrix, so cost is the product of the two
-// side lengths — and this runs synchronously inside the PostToolUse hook on
-// every Edit and Write. A single generated file can be tens of thousands of
-// lines, which is billions of cells and a hook that never returns. The tap's
+// side lengths — and this runs for every Edit and Write the Claude trail
+// records. A single generated file can be tens of thousands of lines, which
+// is billions of cells and a sync that never returns. The trail's
 // byte ceiling cannot help: it measures the log already on disk, not the edit
 // arriving now.
 //

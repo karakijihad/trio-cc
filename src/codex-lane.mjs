@@ -60,7 +60,7 @@ export function mapEvent(ev) {
     // `item.started` carries the command and nothing else — no output, no
     // exit code — because the command has not finished. Mapping it anyway
     // doubled the event count for no benefit: nothing downstream (the
-    // static or live viewer, the hook emitter) distinguishes an in-progress
+    // static or live viewer) distinguishes an in-progress
     // command from a completed one, they just render whatever arrives. A
     // 904 MB sample of real runs was 97% events.jsonl, and this was most of
     // that.

@@ -20,6 +20,7 @@ import { buildSettled } from "./settled.mjs";
 import { codexUnavailable } from "./failure.mjs";
 import { promote, promoteTarget, promotionDir } from "./promote.mjs";
 import { readEvents, makeEvent, appendEvent } from "./bus.mjs";
+import { syncClaudeTrail, trailLockHolder, lockPath } from "./claude-trail.mjs";
 import { runDir, passDir, activeMarker, trioDir, isRunId } from "./paths.mjs";
 import { archivedHint } from "./archive.mjs";
 import { VERDICTS } from "./reconcile.mjs";
@@ -1031,6 +1032,9 @@ export async function startRun({
       ) + "\n",
     );
     writeMarker(root, runId, 1);
+    // Names this session as the run's and starts its transcripts where they
+    // end now, so later syncs read only what happens from here on.
+    syncClaudeTrail({ root, runId, pass: 1, seed: true });
   } catch (err) {
     // The claim is held but the run never existed — release it, or every
     // later start would refuse against a marker naming nothing.
@@ -1196,6 +1200,15 @@ export async function continueRun({
       return finalize({ root, runId, config, verdict: "cancelled" });
 
     try {
+      // Everything Claude did since pass N, Claude's fixes included, into the
+      // event log before anything reads it: the next brief's "what changed"
+      // section comes from there.
+      if (syncClaudeTrail({ root, runId, pass: N, wait: true }) === null)
+        return {
+          status: "worker_busy",
+          holder: { pid: trailLockHolder(root, runId), run: runId, pass: N },
+          lock: lockPath(runDir(root, runId)),
+        };
       const stored = readReconcile(root, runId, N);
 
       const { record, converged } = applyAdjudication({

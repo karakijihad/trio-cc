@@ -502,8 +502,8 @@
   let topPass = 0;
 
   // Every event carries the pass it belongs to. Pass 0 is the window where a
-  // start has claimed the lock but not yet numbered its first pass, and the
-  // hook stamps its events with it — real, but not a pass to label.
+  // start has claimed the lock but not yet numbered its first pass — real,
+  // but not a pass to label.
   const passOf = (ev) =>
     Number.isFinite(ev.pass) && ev.pass > 0 ? ev.pass : null;
 

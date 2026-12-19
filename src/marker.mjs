@@ -3,8 +3,8 @@ import { join } from "node:path";
 import { activeMarker, trioDir, processIsTrio } from "./paths.mjs";
 
 // .trio/active names the run in flight. Everything that touches it goes
-// through here: it is both the hook's source of truth for which pass an event
-// belongs to and the lock `trio cancel` uses to find the worker, so a second
+// through here: it is both the viewer's source of truth for which pass a Claude
+// event belongs to and the lock `trio cancel` uses to find the worker, so a second
 // writer that forgets a field silently breaks one of the two.
 export function readMarker(root) {
   try {

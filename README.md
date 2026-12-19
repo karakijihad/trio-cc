@@ -208,8 +208,14 @@ overwritten. If `Docs/Audit` doesn't exist in the project, the run offers to
 create it once and promotes itself if you say yes — the raw run sits under
 `.trio/runs/` either way.
 
-**The event log** — both agents append every step to one file,
-`.trio/runs/<runId>/events.jsonl`. The viewer just tails it; killing the
+**The event log** — both agents' steps land in one file,
+`.trio/runs/<runId>/events.jsonl`. Codex's are written as they stream. Claude's
+are read from the session transcript Claude Code already keeps under
+`~/.claude/projects/`, only while a run is open: the viewer reads it about once
+a second, and `continue` reads it before each pass, so the next pass's brief
+sees every edit Claude made. No hook runs on Claude's tool calls. Only lines
+written after the run started are read, and only edits inside the run's target
+are recorded. The viewer just tails the log; killing the
 viewer doesn't touch the run, because the log — not the viewer — is what the
 loop depends on. Secrets (keys, tokens, private-key blocks, email addresses)
 are scrubbed before anything is written, in the log and in promoted audits

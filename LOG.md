@@ -4,6 +4,10 @@ What went wrong, and what was done about it. One line each, newest first.
 
 ---
 
+## 2026-12-19 — no hook on Claude's tool calls
+
+- **Five hooks started node after every tool call, message and subagent, in every session**, audit or not, only to feed the viewer and the next pass's list of Claude's edits; on a busy machine each start took seconds. Claude's steps are now read from the session transcript Claude Code already writes: the viewer reads it about once a second while it is open, and `continue` reads it before each pass. Only lines written after the run started count. The one hook left is session start.
+
 ## 2026-10-03 — plugin directory validation
 
 - **The scrubber tests shipped token-shaped literals**, which the directory's secret scanner blocks as real credentials. The fixtures now live in `tests/helpers/fake-secrets.mjs` as `EXAMPLE` placeholders that still match every scrub rule.
